@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رزروهای غذای دانشگاه</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="parser.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="30" height="30">
+      <h1>رزروهای غذا</h1>
+      <span id="total" class="total" title="تعداد رزروهای قابل‌نمایش">۰</span>
+    </div>
+    <div class="actions">
+      <button id="collect" type="button" disabled>در حال بررسی…</button>
+      <button id="setup" type="button" class="secondary" hidden>ویرایش تب‌ها</button>
+    </div>
+  </header>
+  <main>
+    <section class="schedule" aria-label="رزروهای ذخیره‌شده">
+      <div class="filters">
+        <select id="restaurant" aria-label="فیلتر رستوران"><option value="">همهٔ رستوران‌ها</option></select>
+        <label class="check-filter"><input type="checkbox" id="future"> از امروز به بعد</label>
+        <details id="details" class="details">
+          <summary title="هفتهٔ باز و زمان آخرین ذخیره">وضعیت</summary>
+          <div class="details-panel">
+            <p id="week" hidden></p>
+            <p id="last-saved">در حال بارگذاری…</p>
+            <p id="details-status" class="details-status" hidden></p>
+          </div>
+        </details>
+      </div>
+      <div id="activity" class="activity" hidden>
+        <p id="status" role="status"></p>
+        <progress id="progress" aria-label="پیشرفت جمع‌آوری" hidden></progress>
+      </div>
+      <p id="empty" class="empty" hidden></p>
+      <div id="results" class="results" tabindex="0" aria-label="فهرست رزروها" hidden></div>
+    </section>
+  </main>
+</body>
+</html>
