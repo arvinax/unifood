@@ -9,8 +9,8 @@
 ۱. فایل ZIP را از حالت فشرده خارج کن.
 
 ۲. در Chrome به `chrome://extensions` برو و **Developer mode** را روشن کن.
-
-۳. روی **Load unpacked** بزن و پوشهٔ `UniversityFoodReservations` را انتخاب کن. فایل `manifest.json` داخل همان پوشه است.
+ 
+۳. روی **Load unpacked** بزن و پوشهٔ `UniversityFoodReservations` را انتخاب کن.
 
 ## به‌روزرسانی نسخهٔ نصب‌شده
 
