@@ -1,6 +1,6 @@
 # رزروهای غذای دانشگاه
 
-[⬇️ دانلود فایل ZIP افزونه](https://github.com/arvinax/unifood/releases/download/reserves/UniversityFoodReservations.zip)
+[⬇️ دانلود فایل ZIP افزونه](https://github.com/arvinax/unifood/releases/download/university-food-reservations/UniversityFoodReservations.zip)
 
 این افزونه نام غذا، وعده، تاریخ شمسی و رستوران را از صفحهٔ رزرو می‌خواند و در یک فهرست نشان می‌دهد. فیلتر رستوران و گزینهٔ «از امروز به بعد» برای پیدا کردن رزروها در دسترس‌اند.
 
@@ -10,7 +10,7 @@
 
 ۲. در Chrome به `chrome://extensions` برو و **Developer mode** را روشن کن.
 
-۳. روی **Load unpacked** بزن و پوشهٔ `UniversityFoodReservations` را انتخاب کن. فایل `manifest.json` داخل همان پوشه است.
+۳. روی **Load unpacked** بزن و پوشهٔ `UniversityFoodReservations` را انتخاب کن.
 
 ## به‌روزرسانی نسخهٔ نصب‌شده
 
