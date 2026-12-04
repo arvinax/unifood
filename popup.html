@@ -6,25 +6,29 @@
   <title>رزروهای غذای دانشگاه</title>
   <link rel="stylesheet" href="popup.css">
   <script defer src="parser.js"></script>
+  <script defer src="schedule-export.js"></script>
   <script defer src="popup.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="brand">
       <img src="icons/icon48.png" alt="" width="30" height="30">
-      <h1>رزروهای غذا</h1>
+      <div>
+        <h1>رزروهای غذا</h1>
+        <span id="version" class="version" dir="ltr" title="نسخهٔ افزونه"></span>
+      </div>
       <span id="total" class="total" title="تعداد رزروهای قابل‌نمایش">۰</span>
     </div>
     <div class="actions">
       <button id="collect" type="button" disabled>در حال بررسی…</button>
-      <button id="setup" type="button" class="secondary" hidden>ویرایش تب‌ها</button>
+      <button id="help" type="button" class="secondary" aria-haspopup="dialog">راهنما</button>
     </div>
   </header>
   <main>
     <section class="schedule" aria-label="رزروهای ذخیره‌شده">
       <div class="filters">
         <select id="restaurant" aria-label="فیلتر رستوران"><option value="">همهٔ رستوران‌ها</option></select>
-        <label class="check-filter"><input type="checkbox" id="future"> از امروز به بعد</label>
+        <label class="check-filter"><input type="checkbox" id="future-only" checked> از امروز به بعد</label>
         <details id="details" class="details">
           <summary title="هفتهٔ باز و زمان آخرین ذخیره">وضعیت</summary>
           <div class="details-panel">
@@ -42,5 +46,22 @@
       <div id="results" class="results" tabindex="0" aria-label="فهرست رزروها" hidden></div>
     </section>
   </main>
+  <footer class="footer">
+    <p id="credit" class="credit">ساخته شده توسط <strong>آروین ناظری</strong></p>
+    <div class="actions">
+      <button id="copy-text" class="secondary" type="button" title="کپی متن همهٔ رزروهای ذخیره‌شده" disabled>کپی متن</button>
+      <button id="download-image" class="secondary" type="button" title="دانلود عکس همهٔ رزروهای ذخیره‌شده" disabled>دانلود عکس</button>
+    </div>
+    <p id="export-status" class="export-status" role="status"></p>
+  </footer>
+  <dialog id="guide" class="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">راهنمای ذخیرهٔ رزروها</h2>
+    <ol>
+      <li>صفحهٔ رزرو غذای دانشگاه رو باز کن. بار اول، توی افزونه «اتصال به سامانه» رو بزن و دسترسی رو تأیید کن.</li>
+      <li>توی سامانه صفحهٔ هر سلفی که می‌خوای باز کن. جدول هر هفته‌ای که باز کنی، از جمله هفتهٔ بعد، خودکار ذخیره می‌شه.</li>
+      <li>برای دیدن همهٔ روزهای ذخیره‌شده، تیک «از امروز به بعد» رو بردار. «کپی متن» و «دانلود عکس» کل برنامهٔ ذخیره‌شده رو خروجی می‌دن.</li>
+    </ol>
+    <form method="dialog"><button type="submit" class="secondary" autofocus>بستن</button></form>
+  </dialog>
 </body>
 </html>

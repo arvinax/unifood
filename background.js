@@ -119,7 +119,7 @@ async function collectRestaurants(tabId, controls, original) {
 
 async function startScan(tabId, portal) {
   if (scanning) throw new Error("جمع‌آوری دیگری در حال اجراست.");
-  if (!portal?.controls.length) throw new Error("اول تب‌های رستوران را معرفی کن.");
+  if (!portal?.controls?.length) throw new Error("برای جمع‌آوری خودکار، فهرستی از سلف‌ها تنظیم نشده.");
   scanning = true;
   try {
     const tab = await chrome.tabs.get(tabId);
@@ -139,23 +139,29 @@ async function startScan(tabId, portal) {
   }
 }
 
-async function connect(tabId) {
-  const tab = await chrome.tabs.get(tabId);
-  const url = new URL(tab.url);
-  const origin = url.origin;
-  const pattern = `${url.protocol}//${url.hostname}/*`;
-  const { portal: existing } = await chrome.storage.local.get("portal");
-  if (existing && existing.origin !== origin) throw new Error("افزونه به سامانهٔ دیگری وصل است.");
-  if (!(await chrome.permissions.contains({ origins: [pattern] }))) throw new Error("دسترسی به سامانه تأیید نشده است.");
-  const page = await inspect(tabId);
-  if (!page?.snapshot) throw new Error("جدول رزرو غذا پیدا نشد. صفحهٔ رزرو را باز کن.");
+function portalPattern(url) {
+  return `${url.protocol}//${url.hostname}/*`;
+}
 
+async function registerPortalScript(pattern) {
   const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [portalScript] });
   if (!scripts.length) {
     await chrome.scripting.registerContentScripts([{
       id: portalScript, matches: [pattern], js: portalFiles, runAt: "document_idle", persistAcrossSessions: true
     }]);
   }
+}
+
+async function connect(tabId, origin) {
+  const page = await inspect(tabId);
+  if (page?.origin !== origin || !page?.snapshot || !/^https?:\/\//.test(origin)) {
+    throw new Error("جدول رزرو غذا در تب فعلی پیدا نشد. دوباره صفحهٔ سلف رو باز کن.");
+  }
+  const pattern = portalPattern(new URL(origin));
+  const { portal: existing } = await chrome.storage.local.get("portal");
+  if (existing && existing.origin !== origin) throw new Error("افزونه به سامانهٔ دیگری وصل است.");
+  if (!(await chrome.permissions.contains({ origins: [pattern] }))) throw new Error("دسترسی به سامانه تأیید نشده است.");
+  await registerPortalScript(pattern);
   const portal = existing || { origin, controls: [] };
   await chrome.storage.local.set({ portal });
   await saveSnapshot(page.snapshot);
@@ -163,7 +169,7 @@ async function connect(tabId) {
 
 async function handle(message, sender) {
   const fromPopup = sender.url === chrome.runtime.getURL("popup.html");
-  if (fromPopup && message.type === "connect") return connect(message.tabId);
+  if (fromPopup && message.type === "connect") return connect(message.tabId, message.origin);
   const { portal } = await chrome.storage.local.get("portal");
   if (fromPopup && message.type === "collect") return startScan(message.tabId, portal);
   if (fromPopup && message.type === "scan-state") {
@@ -177,14 +183,21 @@ async function handle(message, sender) {
     throw new Error("این صفحه به سامانهٔ متصل‌شده تعلق ندارد.");
   }
   if (message.type === "capture") return saveSnapshot(message.snapshot, message.capturedAt);
-  if (message.type === "choose") {
-    if (scanning) throw new Error("صبر کن جمع‌آوری فعلی تمام شود.");
-    const updated = { ...portal, controls: message.controls };
-    await chrome.storage.local.set({ portal: updated });
-    return startScan(sender.tab.id, updated);
-  }
   throw new Error("درخواست شناخته نشد.");
 }
+
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason !== "update") return;
+  try {
+    const { portal } = await chrome.storage.local.get("portal");
+    if (!portal?.origin) return;
+    // Chrome clears dynamically registered content scripts on extension updates.
+    const pattern = portalPattern(new URL(portal.origin));
+    if (await chrome.permissions.contains({ origins: [pattern] })) await registerPortalScript(pattern);
+  } catch (error) {
+    console.warn("Could not restore automatic reservation capture", error);
+  }
+});
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.id !== chrome.runtime.id) return;

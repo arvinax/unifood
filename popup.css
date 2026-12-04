@@ -36,6 +36,7 @@ h1, h2, p, ul { margin: 0; }
 .brand { gap: 7px; white-space: nowrap; }
 .brand img { display: block; flex: none; }
 h1 { font-size: 16px; line-height: 1.35; }
+.version { display: block; color: var(--muted); font-size: 10px; line-height: 1; text-align: right; }
 .total {
   display: inline-grid;
   min-width: 23px;
@@ -183,3 +184,63 @@ progress { display: block; width: 100%; height: 4px; margin-top: 4px; accent-col
 .meal p { color: var(--muted); font-size: 11px; }
 .meal strong, .meal p { overflow-wrap: anywhere; }
 .received { color: var(--green); }
+
+.footer {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 8px;
+  padding: 5px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.credit { color: var(--muted); font-size: 11px; }
+.credit strong { color: var(--green); }
+.export-status {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 12px;
+  bottom: calc(100% + 5px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--wash);
+  color: var(--green);
+  box-shadow: 0 2px 9px #152e261c;
+  font-size: 11px;
+}
+.export-status:not(:empty) { opacity: 1; }
+.export-status.issue { background: #fff6e8; border-color: #ecd9bc; color: #754420; }
+.clipboard-text { position: fixed; inset: 0 auto auto 0; width: 1px; height: 1px; opacity: 0; }
+.guide {
+  width: min(390px, calc(100% - 20px));
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+.guide::backdrop { background: #152e265c; }
+.guide h2 { font-size: 14px; }
+.guide ol { margin: 8px 0 10px; padding-inline-start: 19px; }
+.guide li + li { margin-top: 4px; }
+.guide form { text-align: end; }
+
+@media (pointer: coarse) {
+  body { width: min(456px, 100vw); max-height: min(585px, 100vh); }
+}
+
+@media (max-width: 360px) {
+  .brand { gap: 4px; }
+  h1 { font-size: 14px; }
+  .header { gap: 5px; }
+  button { padding-inline: 6px; }
+}
